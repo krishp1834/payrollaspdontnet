@@ -1,0 +1,246 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="payrollweb.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title><%: Page.Title %> - My ASP.NET Application</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <style>
+        /* Custom Styles for Master Page */
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        /* Navbar styling */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1.5px;
+            color: #fff !important;
+        }
+        .navbar {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link:focus {
+            color: #ffd54f !important;
+            text-decoration: underline;
+        }
+
+        /* Sidebar styles */
+        #sidebar {
+            min-width: 220px;
+            max-width: 220px;
+            background: #343a40;
+            color: #fff;
+            transition: all 0.3s;
+            height: 100vh;
+            position: fixed;
+            top: 56px; /* height of navbar */
+            left: 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.2);
+            z-index: 1040;
+        }
+        #sidebar.collapsed {
+            margin-left: -220px;
+        }
+        #sidebar .nav-link {
+            color: #ddd;
+            padding: 15px 20px;
+            font-weight: 600;
+            border-left: 4px solid transparent;
+        }
+        #sidebar .nav-link:hover,
+        #sidebar .nav-link.active {
+            color: #fff;
+            background-color: #495057;
+            border-left: 4px solid #ffd54f;
+            text-decoration: none;
+        }
+
+        /* Content wrapper with sidebar spacing */
+        #content-wrapper {
+            margin-left: 220px;
+            padding: 2rem;
+            transition: margin-left 0.3s;
+        }
+        #content-wrapper.expanded {
+            margin-left: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 3rem;
+        }
+
+        /* Toggle sidebar button */
+        #sidebarToggle {
+            position: fixed;
+            top: 65px;
+            left: 230px;
+            background: #ffd54f;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 1100;
+            transition: left 0.3s;
+        }
+        #sidebarToggle.collapsed {
+            left: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                margin-left: -220px;
+            }
+            #sidebar.collapsed {
+                margin-left: 0;
+            }
+            #content-wrapper {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            #content-wrapper.expanded {
+                margin-left: 220px;
+            }
+            #sidebarToggle {
+                left: 10px;
+            }
+            #sidebarToggle.collapsed {
+                left: 230px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%-- Framework scripts as before --%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" runat="server" href="~/">
+                    <i class="bi bi-speedometer2 me-2"></i> Payroll App
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavbarContent" aria-controls="topNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="topNavbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-person-circle"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                                <li><a class="dropdown-item" href="Profile.aspx">Profile</a></li>
+                                <li><a class="dropdown-item" href="Settings.aspx">Settings</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="Logout.aspx">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <div id="sidebar" class="bg-dark">
+            <nav class="nav flex-column mt-3">
+                <a class="nav-link active" runat="server" href="Admin/adminhome.aspx"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                <a class="nav-link" runat="server" href="Employees.aspx"><i class="bi bi-people me-2"></i> Employees</a>
+                <a class="nav-link" runat="server" href="Payroll.aspx"><i class="bi bi-cash-stack me-2"></i> Payroll</a>
+                <a class="nav-link" runat="server" href="Attendance.aspx"><i class="bi bi-calendar-check me-2"></i> Attendance</a>
+                <a class="nav-link" runat="server" href="Loans.aspx"><i class="bi bi-wallet2 me-2"></i> Loans & Advances</a>
+                <a class="nav-link" runat="server" href="Reports.aspx"><i class="bi bi-bar-chart-line me-2"></i> Reports</a>
+                <a class="nav-link" runat="server" href="AISettings.aspx"><i class="bi bi-robot me-2"></i> AI Settings</a>
+                <a class="nav-link" runat="server" href="Users.aspx"><i class="bi bi-person-gear me-2"></i> Users</a>
+                <a class="nav-link" runat="server" href="Settings.aspx"><i class="bi bi-gear me-2"></i> Settings</a>
+            </nav>
+        </div>
+
+        <!-- Sidebar Toggle Button -->
+        <button id="sidebarToggle" title="Toggle Sidebar">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Main Content Wrapper -->
+        <div id="content-wrapper">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+            <hr />
+            <footer>
+                <p>&copy; <%: DateTime.Now.Year %> - Payroll Application</p>
+            </footer>
+        </div>
+    </form>
+
+
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <%-- Bootstrap JS bundle with Popper --%>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+
+    <script>
+        // Sidebar toggle script
+        (function () {
+            const sidebar = document.getElementById('sidebar');
+            const content = document.getElementById('content-wrapper');
+            const toggleBtn = document.getElementById('sidebarToggle');
+
+            toggleBtn.addEventListener('click', function () {
+                sidebar.classList.toggle('collapsed');
+                content.classList.toggle('expanded');
+                toggleBtn.classList.toggle('collapsed');
+            });
+        })();
+    </script>
+</body>
+</html>
